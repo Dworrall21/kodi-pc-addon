@@ -71,7 +71,7 @@ except Exception:
         make_result_message = None
 
 ADDON_ID = "script.kodi.pcproxy"
-ADDON_VERSION = "1.0.0"
+ADDON_VERSION = "1.0.1"
 ADDON_NAME = "Kodi PC Proxy"
 GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 PROTOCOL_VERSION = 2
@@ -119,7 +119,7 @@ def bool_setting(name, default=False):
 def config():
     return {
         "bridge_host": setting("bridge_host", "127.0.0.1"),
-        "bridge_port": int_setting("bridge_port", 8765, 1, 65535),
+        "bridge_port": int_setting("bridge_port", 9191, 1, 65535),
         "bridge_path": setting("bridge_path", "/"),
         "use_tls": bool_setting("use_tls", False),
         "verify_tls": bool_setting("verify_tls", True),
@@ -552,6 +552,8 @@ def check_execute_jsonrpc():
 
 def connected_info(cfg):
     return {
+        "client_id": "pc-kodi-" + xbmc.getInfoLabel("System.FriendlyName").strip() or "pc-kodi",
+        "role": "pc",
         "addon_id": ADDON_ID,
         "addon_name": ADDON_NAME,
         "addon_version": ADDON_VERSION,
@@ -768,7 +770,10 @@ def service_loop():
             log("Connecting to bridge %s:%s%s" % (cfg["bridge_host"], cfg["bridge_port"], cfg["bridge_path"]))
             ws.connect()
             attempt = 0
-            ws.send_json({"type": "connected", "info": connected_info(cfg)})
+            info = connected_info(cfg)
+            info["client_id"] = info.get("client_id", "pc-kodi")
+            info["role"] = "pc"
+            ws.send_json({"type": "connected", "client_id": info["client_id"], "role": "pc", "info": info})
             next_telemetry = time.time() + cfg["telemetry_interval_seconds"]
             while not monitor.abortRequested() and ws.connected:
                 if time.time() >= next_telemetry:
