@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.kodi.pcproxy" name="Kodi PC Proxy" version="1.0.0" provider-name="Dworrall21">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.service" library="default.py" start="startup"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">PC Kodi Web Proxy Bridge</summary>
+        <description lang="en_GB">Connects PC Kodi to the local bridge server (127.0.0.1:8765) for local development, testing, and iteration without deploying to Xbox hardware.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <website>https://github.com/Dworrall21/kodi-pc-addon</website>
+        <source>https://github.com/Dworrall21/kodi-pc-addon</source>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
